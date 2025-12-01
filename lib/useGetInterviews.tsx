@@ -1,30 +1,37 @@
-'use client';
-import { db } from "@/utils/db";
-import { MockInterview } from "@/utils/schema";
-import { useUser } from "@clerk/nextjs";
-import { desc, eq } from "drizzle-orm";
-import React, { useEffect, useState } from "react";
-import { MockInterviewType } from "@/type/interviewType";
+"use client";
 
-function useGetInterviews() {
+import { useEffect, useState } from "react";
+import { useUser } from "@clerk/nextjs";
+
+export default function useGetInterviews() {
   const { user } = useUser();
-  const [interviews, setInterviews] = useState<MockInterviewType[]>([]);
+  const [interviews, setInterviews] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
-    const getInterviewList = async () => {
-      const data = await db
-        .select()
-        .from(MockInterview)
-        .where(
-          eq(MockInterview.createdBy, user?.primaryEmailAddress?.emailAddress as string)
-        ).orderBy(desc(MockInterview.id))
+    if (!user) return;
+
+    async function fetchData() {
+      try {
+        const email = user?.primaryEmailAddress?.emailAddress;
+        if (!email) throw new Error("User email not found");
+
+        // ✅ FIXED ENDPOINT
+        const res = await fetch(`/api/interviews?email=${email}`);
+        if (!res.ok) throw new Error("Failed to fetch interviews");
+
+        const data = await res.json();
         setInterviews(data);
-        console.log("useGetinterview")
-        console.log(data)
-    };
-    getInterviewList()
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
   }, [user]);
 
-  return [interviews];
+  return [interviews, loading, error] as const;
 }
-
-export default useGetInterviews;

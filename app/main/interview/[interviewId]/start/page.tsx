@@ -12,8 +12,19 @@ import LoadingOverlay from "@/components/LoadingOverlay";
 
 function Start({ params }: { params: { interviewId: string } }) {
   const [activeQuestion, setActiveQuestion] = useState(0);
-  const response = useGetInterviewDetails(params.interviewId);
+  const { data: interviewInfo, error } = useGetInterviewDetails(params.interviewId);
   const { isLoading } = useLoading();
+
+  let parsedQuestions = null;
+  try {
+    if (interviewInfo?.jsonMockResp) {
+      parsedQuestions = JSON.parse(interviewInfo.jsonMockResp);
+    }
+  } catch (err) {
+    console.error("❌ JSON parse error in Start page:", err);
+    console.warn("Invalid JSON response:", interviewInfo?.jsonMockResp);
+    parsedQuestions = null;
+  }
 
   return (
     <div className={`p-10 flex flex-col ${isLoading ? "opacity-50" : ""}`}>
@@ -22,20 +33,21 @@ function Start({ params }: { params: { interviewId: string } }) {
       <h2 className="text-gray-500">
         Choose a question and click on Record button
       </h2>
+
       <div className="flex flex-col justify-center items-center gap-10">
         <div className="grid grid-cols-1 md:grid-cols-2 mt-10 gap-10">
-          {response ? (
+          {parsedQuestions ? (
             <>
               <QuestionsSection
                 setActiveQuestion={setActiveQuestion}
-                questions={JSON.parse(response?.jsonMockResp as string)}
+                questions={parsedQuestions}
                 activeQuestion={activeQuestion}
               />
               <div className="flex flex-col md:my-20 justify-center items-center rounded-lg">
                 <WebcamComponent button={false} />
                 <Recording
-                  interviewInfo={response}
-                  questions={JSON.parse(response?.jsonMockResp as string)}
+                  interviewInfo={interviewInfo}
+                  questions={parsedQuestions}
                   activeQuestion={activeQuestion}
                 />
               </div>
@@ -50,7 +62,7 @@ function Start({ params }: { params: { interviewId: string } }) {
                 <WebcamComponent button={false} />
                 <Recording
                   interviewInfo={null}
-                  questions={null}
+                  questions={[]}
                   activeQuestion={activeQuestion}
                 />
               </div>
@@ -58,24 +70,25 @@ function Start({ params }: { params: { interviewId: string } }) {
           )}
         </div>
       </div>
+
       <div className="flex gap-10 my-5 justify-between">
         <div className="flex gap-5 justify-start">
           <Button
-            disabled={activeQuestion == 0}
+            disabled={activeQuestion === 0}
             onClick={() => setActiveQuestion(activeQuestion - 1)}
           >
             {"<"} Previous Question
           </Button>
           <Button
-            disabled={activeQuestion == 4}
+            disabled={activeQuestion === 4}
             onClick={() => setActiveQuestion(activeQuestion + 1)}
           >
             Next Question {">"}
           </Button>
         </div>
         <div>
-          <Link href={`/main/interview/${response?.mockId}/result`}>
-            <Button disabled={activeQuestion != 4}>End Interview</Button>
+          <Link href={`/main/interview/${interviewInfo?.mockId}/result`}>
+            <Button disabled={activeQuestion !== 4}>End Interview</Button>
           </Link>
         </div>
       </div>
@@ -84,3 +97,7 @@ function Start({ params }: { params: { interviewId: string } }) {
 }
 
 export default Start;
+
+
+
+

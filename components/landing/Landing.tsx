@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Landing() {
   return (
-    <div className="flex flex-col min-h-[100dvh]">
+    <div className="flex flex-col min-h-[100dvh] bg-purple-700 text-white">
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
@@ -15,7 +15,7 @@ export default function Landing() {
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
                     Ace Your Next Interview with AI
                   </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                  <p className="max-w-[600px] text-purple-100 md:text-xl">
                     Prepare for your next software engineering interview with
                     our AI-powered mock interview platform. Get personalized
                     questions, real-time feedback, and sample answers to help
@@ -25,7 +25,7 @@ export default function Landing() {
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Link
                     href="/main"
-                    className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex h-10 items-center justify-center rounded-md bg-white text-purple-700 px-8 text-sm font-medium shadow transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
                   >
                     Start Mock Interview 🤖
                   </Link>
@@ -41,17 +41,17 @@ export default function Landing() {
             </div>
           </div>
         </section>
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-purple-800">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">
+                <div className="inline-block rounded-lg bg-purple-600 px-3 py-1 text-sm">
                   Key Features
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   Prepare for Your Next Interview with Confidence
                 </h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                <p className="max-w-[900px] text-purple-100 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                   Our AI-powered mock interview platform provides personalized
                   questions, real-time feedback, and sample answers to help you
                   ace your next software engineering interview.
@@ -74,7 +74,7 @@ export default function Landing() {
                       <h3 className="text-xl font-bold">
                         AI-Generated Interview Questions
                       </h3>
-                      <p className="text-muted-foreground">
+                      <p className="text-purple-100">
                         Get personalized interview questions based on your job
                         position, tech stack, and years of experience.
                       </p>
@@ -85,7 +85,7 @@ export default function Landing() {
                       <h3 className="text-xl font-bold">
                         AI-Powered Answer Evaluation
                       </h3>
-                      <p className="text-muted-foreground">
+                      <p className="text-purple-100">
                         Receive real-time feedback on your answers, including
                         strengths, weaknesses, and areas for improvement.
                       </p>
@@ -96,7 +96,7 @@ export default function Landing() {
                       <h3 className="text-xl font-bold">
                         AI-Generated Feedback and Sample Answers
                       </h3>
-                      <p className="text-muted-foreground">
+                      <p className="text-purple-100">
                         Get personalized feedback and sample answers to help you
                         prepare for your next interview.
                       </p>
@@ -107,94 +107,94 @@ export default function Landing() {
             </div>
           </div>
         </section>
-        <section className="w-full py-12 md:py-24 lg:py-32">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-purple-700">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">
+                <div className="inline-block rounded-lg bg-purple-600 px-3 py-1 text-sm">
                   Testimonials
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   What Our Users Say
                 </h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                <p className="max-w-[900px] text-purple-100 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                   Hear from software engineers who have used our AI-powered mock
                   interview platform to prepare for their next job opportunity.
                 </p>
               </div>
               <div className="grid max-w-5xl gap-6 sm:grid-cols-2 md:grid-cols-3">
-                <Card className="bg-background p-6 shadow-sm">
+                <Card className="bg-purple-600 p-6 shadow-sm text-white">
                   <CardHeader>
                     <div className="flex items-center space-x-4">
                       <Avatar>
                         <AvatarImage src="/placeholder-user.jpg" />
-                        <AvatarFallback>JD</AvatarFallback>
+                        <AvatarFallback>GJ</AvatarFallback>
                       </Avatar>
                       <div>
                         <p className="text-sm font-medium leading-none">
-                          John Doe
+                          Gurav Jain
                         </p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-purple-200">
                           Software Engineer
                         </p>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <blockquote className="text-muted-foreground">
-                      &quot;The AI-powered mock interview platform helped me\n
-                      tremendously in preparing for my next job interview. The\n
-                      personalized questions and feedback were invaluable.&quot;
+                    <blockquote className="text-purple-100">
+                      "The AI-powered mock interview platform helped me
+                      tremendously in preparing for my next job interview. The
+                      personalized questions and feedback were invaluable."
                     </blockquote>
                   </CardContent>
                 </Card>
-                <Card className="bg-background p-6 shadow-sm">
+                <Card className="bg-purple-600 p-6 shadow-sm text-white">
                   <CardHeader>
                     <div className="flex items-center space-x-4">
                       <Avatar>
                         <AvatarImage src="/placeholder-user.jpg" />
-                        <AvatarFallback>SA</AvatarFallback>
+                        <AvatarFallback>SS</AvatarFallback>
                       </Avatar>
                       <div>
                         <p className="text-sm font-medium leading-none">
-                          Sarah Anderson
+                          Sarav Sen
                         </p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-purple-200">
                           Software Engineer
                         </p>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <blockquote className="text-muted-foreground">
-                      &quot;I was able to identify and improve on my
-                      weaknesses\n thanks to the AI-generated feedback and
-                      sample answers.\n Highly recommended!&quot;
+                    <blockquote className="text-purple-100">
+                      "I was able to identify and improve on my weaknesses
+                      thanks to the AI-generated feedback and sample answers.
+                      Highly recommended!"
                     </blockquote>
                   </CardContent>
                 </Card>
-                <Card className="bg-background p-6 shadow-sm">
+                <Card className="bg-purple-600 p-6 shadow-sm text-white">
                   <CardHeader>
                     <div className="flex items-center space-x-4">
                       <Avatar>
                         <AvatarImage src="/placeholder-user.jpg" />
-                        <AvatarFallback>MR</AvatarFallback>
+                        <AvatarFallback>MK</AvatarFallback>
                       </Avatar>
                       <div>
                         <p className="text-sm font-medium leading-none">
-                          Michael Roberts
+                          Michael Kumar
                         </p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-purple-200">
                           Software Engineer
                         </p>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <blockquote className="text-muted-foreground">
-                      &quot;The AI-generated interview questions were spot on
-                      and\n really helped me prepare for the actual interview.
-                      I\n landed the job!&quot;
+                    <blockquote className="text-purple-100">
+                      "The AI-generated interview questions were spot on and
+                      really helped me prepare for the actual interview. I
+                      landed the job!"
                     </blockquote>
                   </CardContent>
                 </Card>
@@ -203,51 +203,7 @@ export default function Landing() {
           </div>
         </section>
       </main>
-      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">
-          &copy; 2024 AI Mock Interview. All rights reserved.
-        </p>
-        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link
-            href="#"
-            className="text-xs hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Terms of Service
-          </Link>
-          <Link
-            href="#"
-            className="text-xs hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="https://linkedin.com/in/changwhi/"
-            target="_blank"
-            className="text-xs hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Linked In
-          </Link>
-          <Link
-            href="https://github.com/Changwhi"
-            target="_blank"
-            className="text-xs hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            GitHub
-          </Link>
-          <Link
-            href="https://changwhi.xyz"
-            target="_blank"
-            className="text-xs hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            My portfolio
-          </Link>
-        </nav>
-      </footer>
+     
     </div>
   );
 }

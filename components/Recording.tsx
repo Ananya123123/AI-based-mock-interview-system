@@ -1,109 +1,98 @@
-import { useEffect, useState } from "react";
-import useSpeechToText from "react-hook-speech-to-text";
+"use client";
+
+import React, { useState } from "react";
 import { toast } from "sonner";
-import { chatSession } from "@/utils/GeminiAi";
-import { Answer } from "@/utils/schema";
-import { db } from "@/utils/db";
-import { useUser } from "@clerk/nextjs";
+ 
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { useLoading } from "@/contexts/LoadingContext";
 import { NO_10_WORDS } from "@/text/ErrorText";
-import { ANSWER_SAVED_SUCCESSFULLY, RECORD, STOP } from "@/text/RegularText";
-import { ANSWER, QUESTION } from "@/text/PromptText";
-import moment from "moment";
+import { ANSWER_SAVED_SUCCESSFULLY } from "@/text/RegularText";
 
-const Recording = ({
-  questions,
-  activeQuestion,
-  interviewInfo,
-}: {
-  questions: any;
+interface RecordingProps {
+  questions: any[];
   activeQuestion: number;
   interviewInfo: any;
-}) => {
-  const [userAnswer, setUserAnswer] = useState("");
+}
 
-  const { user } = useUser();
+const Recording: React.FC<RecordingProps> = ({ questions = [], activeQuestion, interviewInfo }) => {
+  const [userAnswer, setUserAnswer] = useState("");
   const { isLoading, setIsLoading } = useLoading();
 
-  const {
-    error,
-    interimResult,
-    isRecording,
-    results,
-    setResults,
-    startSpeechToText,
-    stopSpeechToText,
-  } = useSpeechToText({
-    continuous: true,
-    useLegacyResults: false,
-  });
-
-  useEffect(() => {
-    results.map((result: any) => {
-      setUserAnswer((prevAns) => prevAns + result?.transcript);
-    });
-  }, [results]);
-
-  useEffect(() => {
-    if (!isRecording && userAnswer.length > 10) {
-      updateAnswer();
-    }
-    if (!isRecording && userAnswer.length < 10 && userAnswer.length > 0) {
-      setIsLoading(false);
+  const saveAnswer = async () => {
+    if (userAnswer.trim().length < 10) {
       toast(NO_10_WORDS);
+      return;
     }
-  }, [userAnswer]);
 
-  const startStopRecording = async () => {
-    if (isRecording) {
-      stopSpeechToText();
-    } else {
-      startSpeechToText();
-    }
-  };
+    try {
+      setIsLoading(true);
+      const questionText = questions[activeQuestion]?.question;
 
-  const updateAnswer = async () => {
-    setIsLoading(true);
-    const feedbackPrompt = `${QUESTION} ${questions[activeQuestion]?.question} ${ANSWER} ${userAnswer} ${process.env.NEXT_PUBLIC_UPDATE_PROMPT}`;
-    const result = await chatSession.sendMessage(feedbackPrompt);
-    const mockJsonResp = result.response
-      .text()
-      .replace("```json", "")
-      .replace(/^\s+/, "")
-      .replace("```", "");
-    console.log(mockJsonResp);
-    const responseData = JSON.parse(mockJsonResp);
+      if (!questionText) {
+        toast("❌ Question not found");
+        return;
+      }
 
-    const respDB = await db.insert(Answer).values({
-      mockIdRef: interviewInfo?.mockId as string,
-      question: questions[activeQuestion]?.question as string,
-      userAnswer: userAnswer as string,
-      feedback: responseData?.feedback as string,
-      rating: responseData?.rating as string,
-      createdAt: moment().format("DD-MM-yyyy") as string,
-      correctAns: questions[activeQuestion]?.answer as string,
-      userEmail: user?.primaryEmailAddress?.emailAddress as string,
-    });
-    if (respDB) {
+      // Request feedback from server endpoint which calls the AI using server-side API key
+      const fbRes = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: questionText, userAns: userAnswer }),
+      });
+
+      if (!fbRes.ok) {
+        console.error("⚠ Feedback API error:", await fbRes.text());
+        toast("⚠ Could not get feedback from server");
+        return;
+      }
+
+      const responseData = await fbRes.json();
+
+      // Save to DB via API
+      const res = await fetch("/api/saveAnswer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mockIdRef: interviewInfo?.mockId,
+          question: questionText,
+          userAnswer,
+          feedback: responseData?.feedback || "No feedback",
+          rating: Number(responseData?.rating) || 0,
+          correctAns: responseData?.correctAns || "Not available",
+          userEmail: interviewInfo?.userEmail || "unknown",
+          createdAt: new Date().toISOString(),
+        }),
+      });
+
+      const data = await res.json();
+      if (!data.success) {
+        toast("❌ Failed to save answer");
+        return;
+      }
+
       toast(ANSWER_SAVED_SUCCESSFULLY);
       setUserAnswer("");
-      setResults([]);
+    } catch (err) {
+      console.error("❌ Error saving answer:", err);
+      toast("❌ Failed to save answer");
+    } finally {
       setIsLoading(false);
     }
-    setUserAnswer("");
-    setResults([]);
-    setIsLoading(false);
   };
 
   return (
-    <Button
-      className="my-2 w-2/4"
-      variant={isRecording ? "destructive" : "default"}
-      onClick={startStopRecording}
-    >
-      {isRecording ? STOP : RECORD}
-    </Button>
+    <div className="w-full flex flex-col gap-4 mt-4">
+      <Textarea
+        value={userAnswer}
+        onChange={(e) => setUserAnswer(e.target.value)}
+        placeholder="Type your answer here..."
+        className="min-h-[120px]"
+      />
+      <Button onClick={saveAnswer} disabled={isLoading}>
+        Submit Answer
+      </Button>
+    </div>
   );
 };
 

@@ -1,8 +1,5 @@
 "use client"
 import { AnswerType } from "@/type/answerType";
-import { db } from "@/utils/db";
-import { Answer } from "@/utils/schema";
-import { eq } from "drizzle-orm";
 import { useEffect, useState } from "react";
 
 function useGetAnswerDetails(interviewId: string) {
@@ -10,20 +7,25 @@ function useGetAnswerDetails(interviewId: string) {
     useEffect(() => {
         const getAnswerDetails = async () => {
             try {
-                const result: AnswerType[] = await db
-                    .select()
-                    .from(Answer)
-                    .where(eq(Answer.mockIdRef, interviewId))
-                    .orderBy(Answer.id);
-                if (result) {
-                    setAnswer(result)
+                const res = await fetch(`/api/answers?mockId=${encodeURIComponent(interviewId)}`);
+                if (!res.ok) {
+                    console.error('Failed to fetch answers', await res.text());
+                    setAnswer(null);
+                    return;
+                }
+                const data = await res.json();
+                if (data?.answers) {
+                    setAnswer(data.answers as AnswerType[]);
+                } else {
+                    setAnswer(null);
                 }
             } catch (error) {
                 console.log(error)
+                setAnswer(null);
             }
         };
 
-        getAnswerDetails();
+        if (interviewId) getAnswerDetails();
     }, [interviewId]);
 
     return answerInfo
