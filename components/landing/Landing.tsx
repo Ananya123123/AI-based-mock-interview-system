@@ -142,9 +142,9 @@ export default function Landing() {
                   </CardHeader>
                   <CardContent>
                     <blockquote className="text-purple-100">
-                      "The AI-powered mock interview platform helped me
+                      &ldquo;The AI-powered mock interview platform helped me
                       tremendously in preparing for my next job interview. The
-                      personalized questions and feedback were invaluable."
+                      personalized questions and feedback were invaluable.&rdquo;
                     </blockquote>
                   </CardContent>
                 </Card>
@@ -167,9 +167,9 @@ export default function Landing() {
                   </CardHeader>
                   <CardContent>
                     <blockquote className="text-purple-100">
-                      "I was able to identify and improve on my weaknesses
+                      &ldquo;I was able to identify and improve on my weaknesses
                       thanks to the AI-generated feedback and sample answers.
-                      Highly recommended!"
+                      Highly recommended!&rdquo;
                     </blockquote>
                   </CardContent>
                 </Card>
@@ -192,9 +192,9 @@ export default function Landing() {
                   </CardHeader>
                   <CardContent>
                     <blockquote className="text-purple-100">
-                      "The AI-generated interview questions were spot on and
+                      &ldquo;The AI-generated interview questions were spot on and
                       really helped me prepare for the actual interview. I
-                      landed the job!"
+                      landed the job!&rdquo;
                     </blockquote>
                   </CardContent>
                 </Card>
