@@ -1,5 +1,9 @@
 # AI-Based Mock Interview System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white)](https://ai-based-mock-interview-system-2.onrender.com)
+
+**Live URL:** [https://ai-based-mock-interview-system-2.onrender.com](https://ai-based-mock-interview-system-2.onrender.com)
+
 A full-stack web application that simulates technical mock interviews using AI. Users can create tailored interview sessions based on job role, tech stack/description, and experience level, practice answering questions with webcam and speech-to-text recording, and review AI-generated feedback and ratings.
 
 ## Features
